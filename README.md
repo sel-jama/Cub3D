@@ -4,6 +4,8 @@
 
 A first-person maze renderer for the 42 curriculum. It turns a grid-based map into a textured scene by casting rays and projecting wall slices.
 
+![Raycasting. Each ray measures the distance to a wall on the map.](docs/project-diagram.svg)
+
 ## Explore a map
 
 The checked-in Makefile targets macOS. Install a C compiler, Make, and the macOS version of MiniLibX. Run from the repository root so the relative texture paths resolve.
