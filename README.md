@@ -1,29 +1,22 @@
 # Cub3D
 
-> C · MiniLibX · Raycasting
+![A first-person corridor with textured walls, a cyan ceiling and a green floor](docs/map2-view.png)
 
-A first-person maze renderer for the 42 curriculum. It turns a grid-based map into a textured scene by casting rays and projecting wall slices.
+*Illustrated view from the spawn point in [map2.cub](parse/map2.cub), rendered from the map and its four XPM wall textures.*
 
-![Raycasting. Each ray measures the distance to a wall on the map.](docs/project-diagram.svg)
+## From a grid to a corridor
 
-## Explore a map
+The map stores walls as cells and the player as a compass direction. For each screen column, the raycaster looks for horizontal and vertical grid intersections. The nearest wall determines the height of the column. The wall orientation and hit position determine which strip of texture to draw.
 
-The checked-in Makefile targets macOS. Install a C compiler, Make, and the macOS version of MiniLibX. Run from the repository root so the relative texture paths resolve.
+Follow a frame through [ray intersections](execute/castrays.c), [rendering](execute/render.c), and [movement and collisions](execute/move.c).
 
-~~~bash
+## Walk this map
+
+On macOS, install MiniLibX, Make, and a C compiler. Start in the repository root so the texture paths resolve.
+
+~~~sh
 make
 ./cub3D parse/map2.cub
 ~~~
 
-| Input | Action |
-| --- | --- |
-| `W` / `S` | Move forward or backward |
-| `A` / `D` | Strafe left or right |
-| `←` / `→` | Rotate the view |
-| `Esc` | Quit |
-
-## How a frame is built
-
-- [`parse/`](parse/) reads the `.cub` file, including wall textures, floor and ceiling colors, and the map grid.
-- [`execute/castrays.c`](execute/castrays.c) traces rays against the grid.
-- [`execute/render.c`](execute/render.c) draws the scene. [`execute/move.c`](execute/move.c) handles movement input and collision checks.
+**W / S** move forward and backward · **A / D** strafe · **← / →** turn · **Esc** exits.
